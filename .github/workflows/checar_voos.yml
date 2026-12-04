@@ -2,8 +2,8 @@ name: Monitor de Voos THE-RIO
 
 on:
   schedule:
-    - cron: '0 */2 * * *' # Roda a cada 2 horas (inclusive de madrugada)
-  workflow_dispatch:       # Permite rodar manualmente com 1 clique
+    - cron: '0 */2 * * *'
+  workflow_dispatch:
 
 jobs:
   monitorar:
@@ -25,3 +25,11 @@ jobs:
           GMAIL_USUARIO: ${{ secrets.GMAIL_USUARIO }}
           GMAIL_SENHA_APP: ${{ secrets.GMAIL_SENHA_APP }}
         run: python monitor_voo.py
+
+      - name: Testar conexão com Gmail
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GMAIL_USUARIO: ${{ secrets.GMAIL_USUARIO }}
+          GMAIL_SENHA_APP: ${{ secrets.GMAIL_SENHA_APP }}
+        run: |
+          python -c "import os, smtplib; from email.mime.text import MIMEText; s = smtplib.SMTP_SSL('smtp.gmail.com', 465); s.login(os.environ['GMAIL_USUARIO'], os.environ['GMAIL_SENHA_APP'].replace(' ', '')); msg = MIMEText('Chaves secretas validadas na nuvem!'); msg['Subject'] = 'Teste OK: GitHub Actions conectado ao Gmail'; msg['From'] = msg['To'] = os.environ['GMAIL_USUARIO']; s.send_message(msg); s.quit()"
