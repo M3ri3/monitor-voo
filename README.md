@@ -69,8 +69,8 @@ python monitor_voo.py
 | :--- | :--- | :--- |
 | `ORIGEM` | Código IATA do aeroporto de partida | `"THE"` |
 | `DESTINO` | Código IATA ou cidade de destino (`RIO` busca `GIG` e `SDU`) | `"RIO"` |
-| `PRECO_IDEAL` | Meta principal para destaque como super oferta | `750.0` (R$) |
-| `PRECO_TETO` | Valor máximo aceito para disparo de alerta | `800.0` (R$) |
+| `PRECO_IDEAL` | Meta principal para destaque como super oferta | `700.0` (R$) |
+| `PRECO_TETO` | Valor máximo aceito para disparo de alerta | `850.0` (R$) |
 | `DATA_INICIO` | Primeiro dia da janela de busca | `date(2027, 1, 2)` |
 | `DATA_FIM` | Último dia da janela de busca | `date(2027, 1, 12)` |
 | `MODO_TESTE_EMAIL` | Envia e-mail de diagnóstico a cada execução quando `True` | `False` |
